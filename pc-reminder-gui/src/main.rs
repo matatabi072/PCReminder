@@ -187,6 +187,12 @@ fn core_exe() -> PathBuf {
         .unwrap_or_else(|| PathBuf::from("pc-reminder.exe"))
 }
 
+/// Path to the core's status.json (same location the CLI reads/writes).
+fn status_json_path() -> PathBuf {
+    let base = std::env::var("LOCALAPPDATA").unwrap_or_else(|_| ".".into());
+    PathBuf::from(base).join("PCReminder").join("status.json")
+}
+
 /// Run the CLI with args; return (success, stdout, stderr).
 fn run_cli(args: &[&str]) -> (bool, String, String) {
     match Command::new(core_exe()).args(args).output() {
@@ -201,14 +207,16 @@ fn run_cli(args: &[&str]) -> (bool, String, String) {
 
 impl App {
     fn refresh(&mut self) {
-        let (ok, out, err) = run_cli(&["/list"]);
-        if ok {
-            match serde_json::from_str::<StatusFile>(&out) {
-                Ok(s) => self.status = s,
+        // Read status.json directly. This is more robust than capturing the
+        // core's stdout via `/list` (a windowed/headless child process can have
+        // its piped stdout dropped), and faster.
+        match std::fs::read_to_string(status_json_path()) {
+            Ok(s) => match serde_json::from_str::<StatusFile>(&s) {
+                Ok(st) => self.status = st,
                 Err(e) => self.set_err(format!("一覧の解析に失敗: {e}")),
-            }
-        } else {
-            self.set_err(format!("一覧取得に失敗: {err}"));
+            },
+            // No file yet simply means there are no reservations.
+            Err(_) => self.status = StatusFile::default(),
         }
     }
 

@@ -1,6 +1,6 @@
 [package]
 name = "pc-reminder"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "PC sleep/wake scheduler & reminder — standalone, plugin-friendly (JSON + CLI)"
 

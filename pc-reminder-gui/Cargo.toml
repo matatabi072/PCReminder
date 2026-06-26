@@ -1,8 +1,8 @@
 [package]
 name = "pc-reminder-gui"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
-description = "Management GUI (tray-less v1) for PC Reminder — a thin egui client over the CLI"
+description = "Management GUI for PC Reminder — a thin egui client over the CLI (tray-resident)"
 
 [[bin]]
 name = "pc-reminder-gui"

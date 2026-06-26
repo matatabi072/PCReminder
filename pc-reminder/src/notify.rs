@@ -45,8 +45,10 @@ fn show_toast(title: &str, body: &str) -> windows::core::Result<()> {
         let _ = CoInitializeEx(None, COINIT_MULTITHREADED);
     }
 
+    // duration="long" keeps a reminder on screen ~25s (more appropriate than the
+    // default ~5s, and gives the user time to notice it).
     let xml = format!(
-        "<toast><visual><binding template=\"ToastGeneric\">\
+        "<toast duration=\"long\"><visual><binding template=\"ToastGeneric\">\
          <text>{}</text><text>{}</text></binding></visual></toast>",
         xml_escape(title),
         xml_escape(body),
