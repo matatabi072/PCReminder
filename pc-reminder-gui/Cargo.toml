@@ -1,0 +1,24 @@
+[package]
+name = "pc-reminder-gui"
+version = "0.1.0"
+edition = "2021"
+description = "Management GUI (tray-less v1) for PC Reminder — a thin egui client over the CLI"
+
+[[bin]]
+name = "pc-reminder-gui"
+path = "src/main.rs"
+
+[dependencies]
+eframe = "0.29"
+tray-icon = "0.19"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+
+[dependencies.windows]
+version = "0.58"
+features = [
+    "Win32_Foundation",
+    "Win32_System_Threading",
+    "Win32_UI_WindowsAndMessaging",
+]

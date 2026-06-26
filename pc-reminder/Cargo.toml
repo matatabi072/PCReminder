@@ -1,0 +1,30 @@
+[package]
+name = "pc-reminder"
+version = "0.1.0"
+edition = "2021"
+description = "PC sleep/wake scheduler & reminder — standalone, plugin-friendly (JSON + CLI)"
+
+[[bin]]
+name = "pc-reminder"
+path = "src/main.rs"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock", "std", "serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4"] }
+winreg = "0.52"
+
+[dependencies.windows]
+version = "0.58"
+features = [
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_System_Console",
+    "Win32_System_Power",
+    "Win32_System_Shutdown",
+    "Win32_UI_WindowsAndMessaging",
+    "Foundation",
+    "Data_Xml_Dom",
+    "UI_Notifications",
+]

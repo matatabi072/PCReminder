@@ -1,0 +1,19 @@
+# Rust ビルド成果物（どの階層でも無視）
+target/
+Cargo.lock
+*.rs.bk
+.DS_Store
+Thumbs.db
+
+# アプリのローカルデータ（実行時に %LOCALAPPDATA% 等へ生成）
+status.json
+*.tmp
+*.log
+
+# 一時ファイル
+pcreminder_*.xml
+
+# 非公開ドキュメント
+*_非公開.md
+*_private.md
+/private/

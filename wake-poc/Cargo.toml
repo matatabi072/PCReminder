@@ -1,0 +1,8 @@
+[package]
+name = "wake-poc"
+version = "0.1.0"
+edition = "2021"
+description = "PoC: verify RTC wake-from-sleep works on this machine (PC Reminder project)"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
